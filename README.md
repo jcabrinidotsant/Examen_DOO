@@ -30,11 +30,11 @@ La aplicación busca reemplazar las planillas y permitir:
 
 | Integrante | Usuario de GitHub | Áreas principales |
 |---|---|---|
-| Integrante 1 *(Completar)* | [@jcabrinidotsant](https://github.com/jcabrinidotsant) | En discusión |
-| Integrante 2 *(Completar)* | [@Pipe-xd](https://github.com/Pipe-xd) | En discusión |
+| *Javier Cabrini* | [@jcabrinidotsant](https://github.com/jcabrinidotsant) | En discusión |
+| *Felipe Benavente* | [@Pipe-xd](https://github.com/Pipe-xd) | En discusión |
 
-- **Sección:** *(Completar)*
-- **Docente:** *(Completar)*
+- **Sección:** *005D*
+- **Docente:** *Arturo Vargas*
 - **Variantes asignadas:** `R2` y `I4`
 
 ## Estado del proyecto
