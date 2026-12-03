@@ -43,10 +43,31 @@ CREATE TABLE VINILO (
     ORDEN_CODIGO VARCHAR(10) PRIMARY KEY,
     MATERIAL VARCHAR(20) NOT NULL,
     ACABADO VARCHAR(20) NOT NULL,
-    CONSTRAINT FK_VINILO_ORDEN FOREIGN KEY (ORDEN_CODIGO) REFERENCES ORDEN_DECORACION(CODIGO) ON DELETE CASCADE,
+    CONSTRAINT FK_VINILO_ORDEN FOREIGN KEY (ORDEN_CODIGO) REFERENCES ORDEN_DECORACION(CODIGO),
     CONSTRAINT CK_VINILO_MATERIAL CHECK (MATERIAL IN ('papel', 'PVC')),
     CONSTRAINT CK_VINILO_ACABADO CHECK (ACABADO IN ('mate', 'brillante'))
 ) ENGINE=INNODB;
 
 USE ARTEMURO;
 SHOW TABLES;
+-- datos ficticios 
+INSERT INTO CLIENTE (CODIGO, NOMBRE, CORREO) VALUES
+('ENT-0001', 'Constructora Horizonte S.A.', 'contacto@horizonte.cl'),
+('ENT-0002', 'Estudio Arquitectura Norte', 'proyectos@arqnorte.cl'),
+('ENT-0003', 'Inmobiliaria Costa Azul Ltda.', 'administracion@costaazul.cl');
+
+INSERT INTO ORDEN_DECORACION (CODIGO, TIPO, DESCRIPCION, CANTIDAD_SECTORES, ESTADO, CLIENTE_CODIGO) VALUES
+('MUR-0001', 'PINTURA', 'Mural pared entrada', 2, 'Pendiente', 'ENT-0001'),
+('MUR-0002', 'PINTURA', 'Pintura muro patio', 4, 'En proceso', 'ENT-0002'),
+('MUR-0003', 'PINTURA', 'Mural sala principal', 1, 'Finalizada', 'ENT-0003'),
+('MUR-0004', 'VINILO', 'Logo en vidrio local', 3, 'Pendiente', 'ENT-0001'),
+('MUR-0005', 'VINILO', 'Vinilo pared caja', 2, 'En proceso', 'ENT-0002'),
+('MUR-0006', 'VINILO', 'Gráfica pasillo oficina', 5, 'Finalizada', 'ENT-0003');
+INSERT INTO PINTURA (ORDEN_CODIGO, METROS_CUADRADOS, SUPERFICIE) VALUES
+('MUR-0001', 35, 'lisa'),
+('MUR-0002', 90, 'rugosa');
+
+INSERT INTO VINILO (ORDEN_CODIGO, MATERIAL, ACABADO) VALUES
+('MUR-0004', 'PVC', 'mate'),
+('MUR-0005', 'papel', 'brillante'),
+('MUR-0006', 'PVC', 'brillante');
