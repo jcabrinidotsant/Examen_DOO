@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.artemuro.controller.MainController"
+            prefWidth="980.0" prefHeight="620.0">
+    <top>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="18.0" right="20.0" bottom="10.0" left="20.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="ArteMuro — Solicitudes de Decoración" styleClass="titulo-principal"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Solicitud" styleClass="btn-primario" onAction="#handleNuevaSolicitud"/>
+                <Button text="Editar Seleccionada" styleClass="btn-secundario" onAction="#handleEditarSolicitud"/>
+                <Button text="Eliminar" styleClass="btn-secundario" onAction="#handleEliminarSolicitud"/>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="tarjeta-panel">
+                <Label text="Buscar (código o cliente):" styleClass="subtitulo-seccion"/>
+                <TextField fx:id="txtBuscar" promptText="Escriba MUR-0001 o nombre del cliente..." HBox.hgrow="ALWAYS"/>
+                <Button text="Recargar BD" styleClass="btn-secundario" onAction="#handleRecargar"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="4.0" right="20.0" bottom="8.0" left="20.0"/>
+            </padding>
+
+            <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="105.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95.0"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="250.0"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="220.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115.0"/>
+                    <TableColumn fx:id="colValor" text="Valor Total" prefWidth="130.0"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay solicitudes registradas o que coincidan con la búsqueda."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="24.0" alignment="CENTER_LEFT" styleClass="tarjeta-panel">
+            <BorderPane.margin>
+                <Insets top="4.0" right="20.0" bottom="16.0" left="20.0"/>
+            </BorderPane.margin>
+            <Label fx:id="lblTotalSolicitudes" text="Total solicitudes: 0" styleClass="subtitulo-seccion"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="lblSumaValores" text="Valor total acumulado: $0" styleClass="subtitulo-seccion"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblEstadoConexion" text="Conectado a MySQL" styleClass="etiqueta-exito"/>
+        </HBox>
+    </bottom>
+</BorderPane>

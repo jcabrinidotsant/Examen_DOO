@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14.0" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.artemuro.controller.FormularioController"
+      prefWidth="640.0" prefHeight="620.0">
+    <padding>
+        <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Nueva Solicitud de Decoración" styleClass="titulo-principal"/>
+    <VBox spacing="8.0" styleClass="tarjeta-panel">
+        <Label text="1. Datos del Cliente" styleClass="subtitulo-seccion"/>
+        <HBox spacing="16.0" alignment="CENTER_LEFT">
+            <RadioButton fx:id="rbClienteExistente" text="Cliente existente" selected="true">
+                <toggleGroup>
+                    <ToggleGroup fx:id="grupoModoCliente"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbClienteNuevo" text="Nuevo cliente" toggleGroup="$grupoModoCliente"/>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <Label text="Seleccionar:" minWidth="90.0"/>
+            <ComboBox fx:id="cmbClientes" prefWidth="480.0" promptText="Seleccione un cliente registrado..."/>
+        </HBox>
+
+        <GridPane hgap="10.0" vgap="8.0" fx:id="gridNuevoCliente">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0" prefWidth="110.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="70.0" prefWidth="80.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtClienteCodigo" promptText="ENT-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Correo:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtClienteCorreo" promptText="correo@dominio.cl" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtClienteNombre" promptText="Nombre o empresa" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+        </GridPane>
+    </VBox>
+    <VBox spacing="8.0" styleClass="tarjeta-panel">
+        <Label text="2. Datos de la Solicitud" styleClass="subtitulo-seccion"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="120.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Código Orden:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtOrdenCodigo" promptText="MUR-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cmbEstado" prefWidth="200.0" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Descripción:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDescripcion" promptText="Detalle del trabajo a realizar" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+            <Label text="Sectores (1-100):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtSectores" promptText="Ej: 4" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Tipo Trabajo:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <HBox spacing="12.0" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="3">
+                <RadioButton fx:id="rbPintura" text="Pintura" selected="true">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="grupoTipoOrden"/>
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbVinilo" text="Vinilo" toggleGroup="$grupoTipoOrden"/>
+            </HBox>
+        </GridPane>
+    </VBox>
+    <HBox spacing="12.0">
+        <VBox fx:id="panelPintura" spacing="8.0" styleClass="tarjeta-panel" HBox.hgrow="ALWAYS">
+            <Label text="Detalle Pintura" styleClass="subtitulo-seccion"/>
+            <Label text="Metros cuadrados (1 - 500):"/>
+            <TextField fx:id="txtMetrosCuadrados" promptText="Ej: 12"/>
+            <Label text="Tipo de superficie:"/>
+            <ComboBox fx:id="cmbSuperficie" maxWidth="Infinity"/>
+        </VBox>
+        <VBox fx:id="panelVinilo" spacing="8.0" styleClass="tarjeta-panel" HBox.hgrow="ALWAYS">
+            <Label text="Detalle Vinilo" styleClass="subtitulo-seccion"/>
+            <Label text="Material:"/>
+            <ComboBox fx:id="cmbMaterial" maxWidth="Infinity"/>
+            <Label text="Acabado:"/>
+            <ComboBox fx:id="cmbAcabado" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+    <Label fx:id="lblMensaje" text="" wrapText="true"/>
+
+    <HBox spacing="12.0" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" styleClass="btn-secundario" onAction="#handleCancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar Solicitud" styleClass="btn-primario" onAction="#handleGuardar"/>
+    </HBox>
+</VBox>
