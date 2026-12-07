@@ -64,3 +64,15 @@ INSERT INTO ORDEN_DECORACION (CODIGO, TIPO, DESCRIPCION, CANTIDAD_SECTORES, ESTA
                                                                                                         ('MUR-0007', 'PINTURA', 'Mural fachada lateral', 3, 'Pendiente', 'ENT-0004'),
                                                                                                         ('MUR-0008', 'PINTURA', 'Pintura sala de reuniones', 2, 'En proceso', 'ENT-0001'),
                                                                                                         ('MUR-0009', 'VINILO', 'Señalética recepción', 4, 'Finalizada', 'ENT-0004');
+INSERT INTO PINTURA (ORDEN_CODIGO, METROS_CUADRADOS, SUPERFICIE) VALUES
+                                                                     ('MUR-0001', 12, 'lisa'),
+                                                                     ('MUR-0003', 50, 'lisa'),
+                                                                     ('MUR-0007', 120, 'rugosa'),
+                                                                     ('MUR-0008', 42, 'lisa');
+
+INSERT INTO VINILO (ORDEN_CODIGO, MATERIAL, ACABADO) VALUES
+                                                         ('MUR-0002', 'PVC', 'brillante'),
+                                                         ('MUR-0004', 'PVC', 'mate'),
+                                                         ('MUR-0005', 'papel', 'brillante'),
+                                                         ('MUR-0006', 'PVC', 'brillante'),
+                                                         ('MUR-0009', 'PVC', 'mate');
