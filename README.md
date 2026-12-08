@@ -210,7 +210,8 @@ erDiagram
     }
 ```
 
-El diagrama anterior es un borrador de ejemplo: el MER normalizado que se entregará es un archivo de imagen o PDF en `database/` (por ejemplo `MER_ArteMuro.png`), que debe coincidir tabla por tabla con `script_artemuro.sql`; este diagrama se actualizará cuando el diseño final esté cerrado.
+El diagrama anterior es un borrador de ejemplo: el MER normalizado que se entregará es un archivo de imagen o PDF en `database/` (por ejemplo `Diagrama_mer_actualizado'
+`), que debe coincidir tabla por tabla con `script_artemuro.sql`; este diagrama se actualizará cuando el diseño final esté cerrado.
 
 ### Pendientes de diseño
 
