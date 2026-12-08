@@ -12,7 +12,7 @@ Aplicación de escritorio en JavaFX para registrar, consultar, buscar, editar y 
 > Proyecto académico de **DSY1102 – Programación Orientada a Objetos** (Evaluación Final Transversal).
 > Todos los datos son ficticios y la aplicación no usa servicios externos.
 >
-> **Estado: en desarrollo.** Este README parte con el diseño inicial y se actualiza a medida que avanza el proyecto.
+> **Estado: Finalizado.** Este README esta finalizado, funcionalidades implementadas, pruebas listas y cierre.
 
 ## Contexto del problema
 
@@ -30,8 +30,8 @@ La aplicación busca reemplazar las planillas y permitir:
 
 | Integrante | Usuario de GitHub | Áreas principales |
 |---|---|---|
-| *Javier Cabrini* | [@jcabrinidotsant](https://github.com/jcabrinidotsant) | En discusión |
-| *Felipe Benavente* | [@Pipe-xd](https://github.com/Pipe-xd) | En discusión |
+| *Javier Cabrini* | [@jcabrinidotsant](https://github.com/jcabrinidotsant) | Modelo OOP, logica de negocios y vistas + pruebas |
+| *Felipe Benavente* | [@Pipe-xd](https://github.com/Pipe-xd) | Base de datos, diagrama y pruebas |
 
 - **Sección:** *005D*
 - **Docente:** *Arturo Vargas*
@@ -39,31 +39,31 @@ La aplicación busca reemplazar las planillas y permitir:
 
 ## Estado del proyecto
 
-**Fase actual:** diseño inicial y configuración del repositorio.
+**Fase actual:** Pruebas y cierre.
 
 **Funcionalidades obligatorias y variantes**
 
-- [ ] RF1 – Registrar solicitud en una vista secundaria (cliente existente o nuevo)
-- [ ] RF2 – Listar solicitudes en `TableView` respaldado por `ObservableList`
-- [ ] RF3 – Búsqueda en tiempo real por código o nombre del cliente
-- [ ] RF4 – Editar solicitud con formulario precargado y código bloqueado
-- [ ] RF5 – Eliminar solicitud con confirmación
-- [ ] RF6 – Habilitar solo los campos propios del tipo de solicitud elegido (`Pintura` o `Vinilo`)
-- [ ] RF7 – Hoja CSS propia aplicada a todas las vistas
-- [ ] RF8 – Persistencia exclusiva en MySQL
-- [ ] **R2** – Máximo 5 solicitudes por cliente (contando todos los estados)
-- [ ] **I4** – Mostrar permanentemente cantidad total de solicitudes y suma de sus valores, actualizadas tras cada operación
+- [x] RF1 – Registrar solicitud en una vista secundaria (cliente existente o nuevo)
+- [x] RF2 – Listar solicitudes en `TableView` respaldado por `ObservableList`
+- [x] RF3 – Búsqueda en tiempo real por código o nombre del cliente
+- [x] RF4 – Editar solicitud con formulario precargado y código bloqueado
+- [x] RF5 – Eliminar solicitud con confirmación
+- [x] RF6 – Habilitar solo los campos propios del tipo de solicitud elegido (`Pintura` o `Vinilo`)
+- [x] RF7 – Hoja CSS propia aplicada a todas las vistas
+- [x] RF8 – Persistencia exclusiva en MySQL
+- [x] **R2** – Máximo 5 solicitudes por cliente (contando todos los estados)
+- [x] **I4** – Mostrar permanentemente cantidad total de solicitudes y suma de sus valores, actualizadas tras cada operación
 
 **Modelo y base de datos**
 
-- [ ] Diseño inicial (borrador) de clases y modelo de datos
-- [ ] Clases del modelo con atributos privados tipados, constructores y getters/setters
-- [ ] Script SQL (tablas, restricciones y datos ficticios) en `database/`
-- [ ] MER normalizado (3FN) como archivo de imagen o PDF en `database/`, coherente con el script
+- [x] Diseño inicial (borrador) de clases y modelo de datos
+- [x] Clases del modelo con atributos privados tipados, constructores y getters/setters
+- [x] Script SQL (tablas, restricciones y datos ficticios) en `database/`
+- [x] MER normalizado (3FN) como archivo de imagen o PDF en `database/`, coherente con el script
 
 **Cierre**
 
-- [ ] Pruebas manuales completas (incluyendo casos de prueba y validaciones)
+- [x] Pruebas manuales completas (incluyendo casos de prueba y validaciones)
 - [ ] Entrega en AVA (ZIP con `.git` + URL del repositorio)
 
 ## Reglas de negocio
@@ -262,4 +262,4 @@ Se completará cuando exista la primera versión ejecutable: clonar el repositor
 
 ## Créditos
 
-Proyecto desarrollado para la asignatura **DSY1102 – Programación Orientada a Objetos** (Evaluación Final Transversal).
+Proyecto desarrollado por Javier Cabrini y Felipe Benavente para la asignatura **DSY1102 – Programación Orientada a Objetos** (Evaluación Final Transversal).
