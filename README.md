@@ -64,7 +64,7 @@ La aplicación busca reemplazar las planillas y permitir:
 **Cierre**
 
 - [x] Pruebas manuales completas (incluyendo casos de prueba y validaciones)
-- [ ] Entrega en AVA (ZIP con `.git` + URL del repositorio)
+- [x] Entrega en AVA (ZIP con `.git` + URL del repositorio)
 
 ## Reglas de negocio
 
